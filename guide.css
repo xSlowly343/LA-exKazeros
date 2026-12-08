@@ -420,7 +420,38 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.023em; }
 .card dd:last-child { margin-bottom: 0; }
 .card dt { color: var(--muted); font-size: .85rem; font-weight: 630; }
 .clip-frame { position: relative; display: grid; aspect-ratio: 16 / 9; overflow: clip; border-bottom: 1px solid var(--line); background-color: #070d1d; }
-.clip-frame > .clip-media { grid-area: 1 / 1; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0; }
+.clip-frame > .clip-media { grid-area: 1 / 1; width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 0; display: block; }
+.clip-expand {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.clip-expand:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.clip-expand-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  pointer-events: none;
+  padding: 4px 9px;
+  border: 1px solid rgb(168 202 255 / 28%);
+  border-radius: 6px;
+  background: rgb(8 15 33 / 82%);
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity .16s ease;
+}
+.clip-frame:hover .clip-expand-hint,
+.clip-frame:focus-within .clip-expand-hint { opacity: 1; }
+@media (hover: none) {
+  .clip-expand-hint { opacity: .88; }
+}
 .gif-toggle {
   position: absolute;
   top: 10px;
@@ -448,6 +479,123 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.023em; }
 .gif-toggle[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #080f21; }
 .clip-source { display: inline-flex; align-items: center; min-height: 44px; text-decoration-color: var(--line); color: var(--muted); font-size: .84rem; margin-inline: 24px; align-self: flex-start; }
 .clip-source:hover { text-decoration-color: currentColor; }
+
+.clip-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 28px 80px rgb(2 6 16 / 82%);
+  overflow: hidden;
+}
+.clip-modal::backdrop {
+  background: rgb(4 9 20 / 82%);
+  backdrop-filter: blur(4px);
+}
+.clip-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+.clip-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.clip-modal-meta {
+  color: var(--accent);
+  font-size: .8rem;
+  font-weight: 620;
+}
+.clip-modal-title {
+  margin: 2px 0 0;
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  line-height: 1.2;
+}
+.clip-modal-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.clip-modal-close:hover { border-color: var(--accent); background: var(--panel-raised); color: var(--accent); }
+.clip-modal-stage {
+  background: #050a16;
+  overflow: hidden;
+}
+.clip-modal-video {
+  display: block;
+  width: 100%;
+  max-height: 68dvh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #050a16;
+}
+.clip-modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.clip-modal-speeds {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.clip-modal-speed-label {
+  color: var(--muted);
+  font-size: .85rem;
+  margin-right: 4px;
+}
+.clip-modal-speeds button {
+  min-height: 44px;
+  min-width: 54px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color .16s ease, background .16s ease, color .16s ease;
+}
+.clip-modal-speeds button:hover { border-color: var(--accent); color: var(--ink); }
+.clip-modal-speeds button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #080f21;
+}
+.clip-modal-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: .88rem;
+}
 
 footer {
   padding-block: 46px;

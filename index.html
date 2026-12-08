@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="LA-exKazeros">
   <meta property="og:url" content="https://xslowly343.github.io/LA-exKazeros/">
   <meta property="og:title" content="Казерос Экстрим · Финал. Судный день">
-  <meta property="og:description" content="26 карточек с гифками механик и атак, ссылками на видео по таймкодам и таблицей HP босса.">
+  <meta property="og:description" content="26 карточек с плавными клипами механик и атак (с замедлением 0.5×), ссылками на YouTube и таблицей HP босса.">
   <meta property="og:image" content="https://xslowly343.github.io/LA-exKazeros/assets/discord-preview.jpg?v=d391795d">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
@@ -23,8 +23,8 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=kazeros3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=kazeros3">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&amp;family=Oswald:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="guide.css?v=kazeros3">
-  <script src="guide.js?v=gif2026" defer></script>
+  <link rel="stylesheet" href="guide.css?v=mp4v1">
+  <script src="guide.js?v=mp4v1" defer></script>
 </head>
 <body>
   <header class="nav">
@@ -47,7 +47,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Lost Ark <span> / </span> Финал. Судный день</p>
           <h1 id="raid-title">Казерос <em>Экстрим</em></h1>
-          <p class="hero-lead">Главные отличия, механики и атаки героического рейда. В каждой карточке — гифка фрагмента боя, ссылка на видео и подсказка, что делать.</p>
+          <p class="hero-lead">Главные отличия, механики и атаки героического рейда. В каждой карточке — плавный фрагмент боя (клик открывает разбор с замедлением 0.5×), ссылка на видео и подсказка, что делать.</p>
           <div class="actions">
             <a class="button button-primary" href="#ground">Смотреть механики <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="#differences">Отличия режима</a>
@@ -113,11 +113,11 @@
             <a class="raid-stats-source" href="https://lostark.ru/news/2695-podrobnosti-obnovleniya-ekstremalnyy-rezhim-reyda-kazerosa-akt-iii">Условие для сундука на lostark.ru ↗</a>
           </article>
         </div>
-        <div class="partner-banner" data-gif="assets/yuname-banner.gif" data-poster="assets/yuname-banner-poster.webp" data-label="Баннер гайда Yuname">
+        <div class="partner-banner" data-video="assets/yuname-banner.mp4" data-poster="assets/yuname-banner-poster.webp" data-label="Баннер гайда Yuname">
           <a class="partner-banner-link" href="https://sites.google.com/view/yuname?pli=1&amp;authuser=0" target="_blank" rel="noopener noreferrer" aria-label="Открыть полный гайд по Казеросу у Yuname (откроется в новой вкладке)">
-            <img class="partner-banner-media" src="assets/yuname-banner.gif" width="960" height="240" alt="Гайд всего Казероса у Yuname — обычка и героик, фазы 1, 2.1 и 2.2–2.3, шпаргалки для новичков и вернувшихся" loading="lazy" decoding="async">
+            <video class="partner-banner-media" poster="assets/yuname-banner-poster.webp" width="960" height="240" muted loop playsinline preload="none" aria-label="Гайд всего Казероса у Yuname — обычка и героик, фазы 1, 2.1 и 2.2–2.3, шпаргалки для новичков и вернувшихся"></video>
           </a>
-          <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Баннер гайда Yuname»" hidden>Пауза</button>
+          <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Баннер гайда Yuname»" hidden>Пауза</button>
         </div>
       </div>
     </section>
@@ -149,9 +149,11 @@
           </div>
           <div class="card-list" id="ground-cards" role="group" aria-labelledby="ground-title" tabindex="0">
           <article class="card" id="clash" data-kind="mechanic" aria-labelledby="clash-title">
-            <div class="clip-frame" data-gif="assets/gifs/clash.gif" data-poster="assets/clash.webp" data-label="Принудительное столкновение">
-              <img class="clip-media" src="assets/clash.webp" width="480" height="270" alt="Фрагмент боя «Принудительное столкновение»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Принудительное столкновение»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/clash.mp4" data-poster="assets/clash.webp" data-label="Принудительное столкновение" data-meta="950 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=23s" data-source-label="Видео · 김상드 · 0:23–0:32 ↗">
+              <video class="clip-media" poster="assets/clash.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Принудительное столкновение»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Принудительное столкновение» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Принудительное столкновение»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>950 HP</span><span>Механика</span></p>
@@ -161,9 +163,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=23s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Принудительное столкновение», 0:23–0:32">Видео · 김상드 · 0:23–0:32 ↗</a>
           </article>
           <article class="card" id="double-guard" data-kind="attack" aria-labelledby="double-guard-title">
-            <div class="clip-frame" data-gif="assets/gifs/double-guard.gif" data-poster="assets/double-guard.webp" data-label="Два парирования и луч">
-              <img class="clip-media" src="assets/double-guard.webp" width="480" height="270" alt="Фрагмент боя «Два парирования и луч»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Два парирования и луч»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/double-guard.mp4" data-poster="assets/double-guard.webp" data-label="Два парирования и луч" data-meta="С 900 HP · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=34s" data-source-label="Видео · 김상드 · 0:34–0:48 ↗">
+              <video class="clip-media" poster="assets/double-guard.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Два парирования и луч»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Два парирования и луч» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Два парирования и луч»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>С 900 HP</span><span>Атака</span></p>
@@ -173,9 +177,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=34s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Два парирования и луч», 0:34–0:48">Видео · 김상드 · 0:34–0:48 ↗</a>
           </article>
           <article class="card" id="stones" data-kind="mechanic" aria-labelledby="stones-title">
-            <div class="clip-frame" data-gif="assets/gifs/stones.gif" data-poster="assets/stones.webp" data-label="Камни и телекинез">
-              <img class="clip-media" src="assets/stones.webp" width="480" height="270" alt="Фрагмент боя «Камни и телекинез»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Камни и телекинез»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/stones.mp4" data-poster="assets/stones.webp" data-label="Камни и телекинез" data-meta="850 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=70s" data-source-label="Видео · 김상드 · 1:10–1:34 ↗">
+              <video class="clip-media" poster="assets/stones.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Камни и телекинез»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Камни и телекинез» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Камни и телекинез»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>850 HP</span><span>Механика</span></p>
@@ -185,9 +191,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=70s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Камни и телекинез», 1:10–1:34">Видео · 김상드 · 1:10–1:34 ↗</a>
           </article>
           <article class="card" id="freeze" data-kind="mechanic" aria-labelledby="freeze-title">
-            <div class="clip-frame" data-gif="assets/gifs/freeze.gif" data-poster="assets/freeze.webp" data-label="Приказ остановиться">
-              <img class="clip-media" src="assets/freeze.webp" width="480" height="270" alt="Фрагмент боя «Приказ остановиться»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Приказ остановиться»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/freeze.mp4" data-poster="assets/freeze.webp" data-label="Приказ остановиться" data-meta="800 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=119s" data-source-label="Видео · 김상드 · 1:59–2:20 ↗">
+              <video class="clip-media" poster="assets/freeze.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Приказ остановиться»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Приказ остановиться» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Приказ остановиться»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>800 HP</span><span>Механика</span></p>
@@ -197,9 +205,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=119s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Приказ остановиться», 1:59–2:20">Видео · 김상드 · 1:59–2:20 ↗</a>
           </article>
           <article class="card" id="triple-guard" data-kind="attack" aria-labelledby="triple-guard-title">
-            <div class="clip-frame" data-gif="assets/gifs/triple-guard.gif" data-poster="assets/triple-guard.webp" data-label="Три удара по цели">
-              <img class="clip-media" src="assets/triple-guard.webp" width="480" height="270" alt="Фрагмент боя «Три удара по цели»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Три удара по цели»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/triple-guard.mp4" data-poster="assets/triple-guard.webp" data-label="Три удара по цели" data-meta="750 HP · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=150s" data-source-label="Видео · 김상드 · 2:30–2:43 ↗">
+              <video class="clip-media" poster="assets/triple-guard.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Три удара по цели»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Три удара по цели» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Три удара по цели»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>750 HP</span><span>Атака</span></p>
@@ -209,9 +219,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=150s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Три удара по цели», 2:30–2:43">Видео · 김상드 · 2:30–2:43 ↗</a>
           </article>
           <article class="card" id="black-hole" data-kind="mechanic" aria-labelledby="black-hole-title">
-            <div class="clip-frame" data-gif="assets/gifs/black-hole.gif" data-poster="assets/black-hole.webp" data-label="Чёрная дыра">
-              <img class="clip-media" src="assets/black-hole.webp" width="480" height="270" alt="Фрагмент боя «Чёрная дыра»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Чёрная дыра»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/black-hole.mp4" data-poster="assets/black-hole.webp" data-label="Чёрная дыра" data-meta="700 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=166s" data-source-label="Видео · 김상드 · 2:46–3:14 ↗">
+              <video class="clip-media" poster="assets/black-hole.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Чёрная дыра»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Чёрная дыра» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Чёрная дыра»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>700 HP</span><span>Механика</span></p>
@@ -221,9 +233,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=166s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Чёрная дыра», 2:46–3:14">Видео · 김상드 · 2:46–3:14 ↗</a>
           </article>
           <article class="card" id="broken-arena" data-kind="mechanic" aria-labelledby="broken-arena-title">
-            <div class="clip-frame" data-gif="assets/gifs/broken-arena.gif" data-poster="assets/broken-arena.webp" data-label="Каменные колонны">
-              <img class="clip-media" src="assets/broken-arena.webp" width="480" height="270" alt="Фрагмент боя «Каменные колонны»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Каменные колонны»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/broken-arena.mp4" data-poster="assets/broken-arena.webp" data-label="Каменные колонны" data-meta="После 700 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=198s" data-source-label="Видео · 김상드 · 3:18–3:49 ↗">
+              <video class="clip-media" poster="assets/broken-arena.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Каменные колонны»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Каменные колонны» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Каменные колонны»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>После 700 HP</span><span>Механика</span></p>
@@ -233,9 +247,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=198s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Каменные колонны», 3:18–3:49">Видео · 김상드 · 3:18–3:49 ↗</a>
           </article>
           <article class="card" id="wall" data-kind="mechanic" aria-labelledby="wall-title">
-            <div class="clip-frame" data-gif="assets/gifs/wall.gif" data-poster="assets/wall.webp" data-label="Два изнурения и столкновение">
-              <img class="clip-media" src="assets/wall.webp" width="480" height="270" alt="Фрагмент боя «Два изнурения и столкновение»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Два изнурения и столкновение»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/wall.mp4" data-poster="assets/wall.webp" data-label="Два изнурения и столкновение" data-meta="После красных линий · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=320s" data-source-label="Видео · 김상드 · 5:20–5:45 ↗">
+              <video class="clip-media" poster="assets/wall.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Два изнурения и столкновение»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Два изнурения и столкновение» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Два изнурения и столкновение»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>После красных линий</span><span>Механика</span></p>
@@ -245,9 +261,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=320s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Два изнурения и столкновение», 5:20–5:45">Видео · 김상드 · 5:20–5:45 ↗</a>
           </article>
           <article class="card" id="wire" data-kind="attack" aria-labelledby="wire-title">
-            <div class="clip-frame" data-gif="assets/gifs/wire.gif" data-poster="assets/wire.webp" data-label="Прыжок на тросе">
-              <img class="clip-media" src="assets/wire.webp" width="480" height="270" alt="Фрагмент боя «Прыжок на тросе»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Прыжок на тросе»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/wire.mp4" data-poster="assets/wire.webp" data-label="Прыжок на тросе" data-meta="После столкновения у стены · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=386s" data-source-label="Видео · 김상드 · 6:26–6:49 ↗">
+              <video class="clip-media" poster="assets/wire.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Прыжок на тросе»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Прыжок на тросе» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Прыжок на тросе»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>После столкновения у стены</span><span>Атака</span></p>
@@ -269,9 +287,11 @@
           </div>
           <div class="card-list" id="sand-cards" role="group" aria-labelledby="sand-title" tabindex="0">
           <article class="card" id="shoulder" data-kind="attack" aria-labelledby="shoulder-title">
-            <div class="clip-frame" data-gif="assets/gifs/shoulder.gif" data-poster="assets/shoulder.webp" data-label="Таран и групповая контратака">
-              <img class="clip-media" src="assets/shoulder.webp" width="480" height="270" alt="Фрагмент боя «Таран и групповая контратака»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Таран и групповая контратака»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/shoulder.mp4" data-poster="assets/shoulder.webp" data-label="Таран и групповая контратака" data-meta="Песок · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=495s" data-source-label="Видео · 김상드 · 8:15–8:45 ↗">
+              <video class="clip-media" poster="assets/shoulder.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Таран и групповая контратака»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Таран и групповая контратака» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Таран и групповая контратака»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Песок</span><span>Атака</span></p>
@@ -281,9 +301,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=495s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Таран и групповая контратака», 8:15–8:45">Видео · 김상드 · 8:15–8:45 ↗</a>
           </article>
           <article class="card" id="square" data-kind="mechanic" aria-labelledby="square-title">
-            <div class="clip-frame" data-gif="assets/gifs/square.gif" data-poster="assets/square.webp" data-label="Квадратная арена">
-              <img class="clip-media" src="assets/square.webp" width="480" height="270" alt="Фрагмент боя «Квадратная арена»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Квадратная арена»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/square.mp4" data-poster="assets/square.webp" data-label="Квадратная арена" data-meta="Песок · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=552s" data-source-label="Видео · 김상드 · 9:12–9:37 ↗">
+              <video class="clip-media" poster="assets/square.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Квадратная арена»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Квадратная арена» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Квадратная арена»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Песок</span><span>Механика</span></p>
@@ -293,9 +315,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=552s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Квадратная арена», 9:12–9:37">Видео · 김상드 · 9:12–9:37 ↗</a>
           </article>
           <article class="card" id="laser" data-kind="attack" aria-labelledby="laser-title">
-            <div class="clip-frame" data-gif="assets/gifs/laser.gif" data-poster="assets/laser.webp" data-label="Луч и трос">
-              <img class="clip-media" src="assets/laser.webp" width="480" height="270" alt="Фрагмент боя «Луч и трос»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Луч и трос»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/laser.mp4" data-poster="assets/laser.webp" data-label="Луч и трос" data-meta="Песок · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=632s" data-source-label="Видео · 김상드 · 10:32–10:48 ↗">
+              <video class="clip-media" poster="assets/laser.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Луч и трос»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Луч и трос» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Луч и трос»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Песок</span><span>Атака</span></p>
@@ -305,9 +329,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=632s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Луч и трос», 10:32–10:48">Видео · 김상드 · 10:32–10:48 ↗</a>
           </article>
           <article class="card" id="sand-break" data-kind="mechanic" aria-labelledby="sand-break-title">
-            <div class="clip-frame" data-gif="assets/gifs/sand-break.gif" data-poster="assets/sand-break.webp" data-label="Три сектора в песках">
-              <img class="clip-media" src="assets/sand-break.webp" width="480" height="270" alt="Фрагмент боя «Три сектора в песках»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Три сектора в песках»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/sand-break.mp4" data-poster="assets/sand-break.webp" data-label="Три сектора в песках" data-meta="Полная шкала ярости · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=651s" data-source-label="Видео · 김상드 · 10:51–11:13 ↗">
+              <video class="clip-media" poster="assets/sand-break.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Три сектора в песках»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Три сектора в песках» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Три сектора в песках»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Полная шкала ярости</span><span>Механика</span></p>
@@ -330,9 +356,11 @@
           <p class="phase-intro">Между 2‑1 и 2‑2 доступна зона подготовки. В ней можно обновить расходники.</p>
           <div class="card-list" id="second-cards" role="group" aria-labelledby="second-title" tabindex="0">
           <article class="card" id="commands" data-kind="mechanic" aria-labelledby="commands-title">
-            <div class="clip-frame" data-gif="assets/gifs/commands.gif" data-poster="assets/commands.webp" data-label="Приказ «Контроль»">
-              <img class="clip-media" src="assets/commands.webp" width="480" height="270" alt="Фрагмент боя «Приказ «Контроль»»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Приказ «Контроль»»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/commands.mp4" data-poster="assets/commands.webp" data-label="Приказ «Контроль»" data-meta="600 или 150 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=702s" data-source-label="Видео · 김상드 · 11:42–12:08 ↗">
+              <video class="clip-media" poster="assets/commands.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Приказ «Контроль»»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Приказ «Контроль»» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Приказ «Контроль»»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>600 или 150 HP</span><span>Механика</span></p>
@@ -342,9 +370,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=702s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Приказ «Контроль»», 11:42–12:08">Видео · 김상드 · 11:42–12:08 ↗</a>
           </article>
           <article class="card" id="submission" data-kind="mechanic" aria-labelledby="submission-title">
-            <div class="clip-frame" data-gif="assets/gifs/submission.gif" data-poster="assets/submission.webp" data-label="Приказ «Подчинение»">
-              <img class="clip-media" src="assets/submission.webp" width="480" height="270" alt="Фрагмент боя «Приказ «Подчинение»»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Приказ «Подчинение»»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/submission.mp4" data-poster="assets/submission.webp" data-label="Приказ «Подчинение»" data-meta="600 или 150 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=763s" data-source-label="Видео · 김상드 · 12:43–13:13 ↗">
+              <video class="clip-media" poster="assets/submission.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Приказ «Подчинение»»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Приказ «Подчинение»» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Приказ «Подчинение»»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>600 или 150 HP</span><span>Механика</span></p>
@@ -354,9 +384,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=763s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Приказ «Подчинение»», 12:43–13:13">Видео · 김상드 · 12:43–13:13 ↗</a>
           </article>
           <article class="card" id="rage" data-kind="mechanic" aria-labelledby="rage-title">
-            <div class="clip-frame" data-gif="assets/gifs/rage.gif" data-poster="assets/rage.webp" data-label="Проверка урона">
-              <img class="clip-media" src="assets/rage.webp" width="480" height="270" alt="Фрагмент боя «Проверка урона»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Проверка урона»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/rage.mp4" data-poster="assets/rage.webp" data-label="Проверка урона" data-meta="500 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=824s" data-source-label="Видео · 김상드 · 13:44–13:56 ↗">
+              <video class="clip-media" poster="assets/rage.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Проверка урона»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Проверка урона» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Проверка урона»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>500 HP</span><span>Механика</span></p>
@@ -366,9 +398,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=824s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Проверка урона», 13:44–13:56">Видео · 김상드 · 13:44–13:56 ↗</a>
           </article>
           <article class="card" id="shields" data-kind="mechanic" aria-labelledby="shields-title">
-            <div class="clip-frame" data-gif="assets/gifs/shields.gif" data-poster="assets/shields.webp" data-label="Два щита и два изнурения">
-              <img class="clip-media" src="assets/shields.webp" width="480" height="270" alt="Фрагмент боя «Два щита и два изнурения»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Два щита и два изнурения»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/shields.mp4" data-poster="assets/shields.webp" data-label="Два щита и два изнурения" data-meta="Около 310 HP · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=837s" data-source-label="Видео · 김상드 · 13:57–14:23 ↗">
+              <video class="clip-media" poster="assets/shields.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Два щита и два изнурения»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Два щита и два изнурения» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Два щита и два изнурения»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Около 310 HP</span><span>Механика</span></p>
@@ -378,9 +412,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=837s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Два щита и два изнурения», 13:57–14:23">Видео · 김상드 · 13:57–14:23 ↗</a>
           </article>
           <article class="card" id="launch" data-kind="attack" aria-labelledby="launch-title">
-            <div class="clip-frame" data-gif="assets/gifs/launch.gif" data-poster="assets/launch.webp" data-label="Телекинез в воздухе">
-              <img class="clip-media" src="assets/launch.webp" width="480" height="270" alt="Фрагмент боя «Телекинез в воздухе»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Телекинез в воздухе»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/launch.mp4" data-poster="assets/launch.webp" data-label="Телекинез в воздухе" data-meta="По таймеру · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=904s" data-source-label="Видео · 김상드 · 15:04–15:25 ↗">
+              <video class="clip-media" poster="assets/launch.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Телекинез в воздухе»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Телекинез в воздухе» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Телекинез в воздухе»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>По таймеру</span><span>Атака</span></p>
@@ -390,9 +426,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=904s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Телекинез в воздухе», 15:04–15:25">Видео · 김상드 · 15:04–15:25 ↗</a>
           </article>
           <article class="card" id="marks" data-kind="mechanic" aria-labelledby="marks-title">
-            <div class="clip-frame" data-gif="assets/gifs/marks.gif" data-poster="assets/marks.webp" data-label="Цветные метки">
-              <img class="clip-media" src="assets/marks.webp" width="480" height="270" alt="Фрагмент боя «Цветные метки»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Цветные метки»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/marks.mp4" data-poster="assets/marks.webp" data-label="Цветные метки" data-meta="Полная шкала · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=945s" data-source-label="Видео · 김상드 · 15:45–16:00 ↗">
+              <video class="clip-media" poster="assets/marks.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Цветные метки»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Цветные метки» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Цветные метки»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Полная шкала</span><span>Механика</span></p>
@@ -402,9 +440,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=945s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Цветные метки», 15:45–16:00">Видео · 김상드 · 15:45–16:00 ↗</a>
           </article>
           <article class="card" id="outer-ring" data-kind="attack" aria-labelledby="outer-ring-title">
-            <div class="clip-frame" data-gif="assets/gifs/outer-ring.gif" data-poster="assets/outer-ring.webp" data-label="Красное кольцо и сферы">
-              <img class="clip-media" src="assets/outer-ring.webp" width="480" height="270" alt="Фрагмент боя «Красное кольцо и сферы»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Красное кольцо и сферы»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/outer-ring.mp4" data-poster="assets/outer-ring.webp" data-label="Красное кольцо и сферы" data-meta="В течение фазы · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1013s" data-source-label="Видео · 김상드 · 16:53–17:12 ↗">
+              <video class="clip-media" poster="assets/outer-ring.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Красное кольцо и сферы»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Красное кольцо и сферы» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Красное кольцо и сферы»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>В течение фазы</span><span>Атака</span></p>
@@ -427,9 +467,11 @@
           <p class="phase-intro">Полоса HP скрыта. Следите за таймером берсерка, шкалой ярости и сигналами босса.</p>
           <div class="card-list" id="third-cards" role="group" aria-labelledby="third-title" tabindex="0">
           <article class="card" id="final-rage" data-kind="mechanic" aria-labelledby="final-rage-title">
-            <div class="clip-frame" data-gif="assets/gifs/final-rage.gif" data-poster="assets/final-rage.webp" data-label="Проверка урона в финале">
-              <img class="clip-media" src="assets/final-rage.webp" width="480" height="270" alt="Фрагмент боя «Проверка урона в финале»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Проверка урона в финале»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/final-rage.mp4" data-poster="assets/final-rage.webp" data-label="Проверка урона в финале" data-meta="По ходу фазы · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1046s" data-source-label="Видео · 김상드 · 17:26–17:38 ↗">
+              <video class="clip-media" poster="assets/final-rage.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Проверка урона в финале»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Проверка урона в финале» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Проверка урона в финале»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>По ходу фазы</span><span>Механика</span></p>
@@ -439,9 +481,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1046s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Проверка урона в финале», 17:26–17:38">Видео · 김상드 · 17:26–17:38 ↗</a>
           </article>
           <article class="card" id="sacrifice" data-kind="mechanic" aria-labelledby="sacrifice-title">
-            <div class="clip-frame" data-gif="assets/gifs/sacrifice.gif" data-poster="assets/sacrifice.webp" data-label="Жертва в разломе">
-              <img class="clip-media" src="assets/sacrifice.webp" width="480" height="270" alt="Фрагмент боя «Жертва в разломе»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Жертва в разломе»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/sacrifice.mp4" data-poster="assets/sacrifice.webp" data-label="Жертва в разломе" data-meta="По ходу фазы · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1058s" data-source-label="Видео · 김상드 · 17:38–17:58 ↗">
+              <video class="clip-media" poster="assets/sacrifice.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Жертва в разломе»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Жертва в разломе» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Жертва в разломе»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>По ходу фазы</span><span>Механика</span></p>
@@ -451,9 +495,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1058s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Жертва в разломе», 17:38–17:58">Видео · 김상드 · 17:38–17:58 ↗</a>
           </article>
           <article class="card" id="spotlight" data-kind="attack" aria-labelledby="spotlight-title">
-            <div class="clip-frame" data-gif="assets/gifs/spotlight.gif" data-poster="assets/spotlight.webp" data-label="Прожектор">
-              <img class="clip-media" src="assets/spotlight.webp" width="480" height="270" alt="Фрагмент боя «Прожектор»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Прожектор»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/spotlight.mp4" data-poster="assets/spotlight.webp" data-label="Прожектор" data-meta="По таймеру · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1079s" data-source-label="Видео · 김상드 · 17:59–18:24 ↗">
+              <video class="clip-media" poster="assets/spotlight.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Прожектор»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Прожектор» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Прожектор»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>По таймеру</span><span>Атака</span></p>
@@ -463,9 +509,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1079s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Прожектор», 17:59–18:24">Видео · 김상드 · 17:59–18:24 ↗</a>
           </article>
           <article class="card" id="three-sectors" data-kind="mechanic" aria-labelledby="three-sectors-title">
-            <div class="clip-frame" data-gif="assets/gifs/three-sectors.gif" data-poster="assets/three-sectors.webp" data-label="Три сектора">
-              <img class="clip-media" src="assets/three-sectors.webp" width="480" height="270" alt="Фрагмент боя «Три сектора»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Три сектора»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/three-sectors.mp4" data-poster="assets/three-sectors.webp" data-label="Три сектора" data-meta="Полная шкала · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1125s" data-source-label="Видео · 김상드 · 18:45–19:09 ↗">
+              <video class="clip-media" poster="assets/three-sectors.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Три сектора»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Три сектора» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Три сектора»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Полная шкала</span><span>Механика</span></p>
@@ -475,9 +523,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1125s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Три сектора», 18:45–19:09">Видео · 김상드 · 18:45–19:09 ↗</a>
           </article>
           <article class="card" id="purple-orbs" data-kind="attack" aria-labelledby="purple-orbs-title">
-            <div class="clip-frame" data-gif="assets/gifs/purple-orbs.gif" data-poster="assets/purple-orbs.webp" data-label="Сферы и быстрое парирование">
-              <img class="clip-media" src="assets/purple-orbs.webp" width="480" height="270" alt="Фрагмент боя «Сферы и быстрое парирование»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Сферы и быстрое парирование»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/purple-orbs.mp4" data-poster="assets/purple-orbs.webp" data-label="Сферы и быстрое парирование" data-meta="В течение фазы · Атака" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1163s" data-source-label="Видео · 김상드 · 19:23–19:44 ↗">
+              <video class="clip-media" poster="assets/purple-orbs.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Сферы и быстрое парирование»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Сферы и быстрое парирование» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Сферы и быстрое парирование»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>В течение фазы</span><span>Атака</span></p>
@@ -487,9 +537,11 @@
             <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1163s" target="_blank" rel="noopener noreferrer" aria-label="Видео «Сферы и быстрое парирование», 19:23–19:44">Видео · 김상드 · 19:23–19:44 ↗</a>
           </article>
           <article class="card" id="evergrace" data-kind="mechanic" aria-labelledby="evergrace-title">
-            <div class="clip-frame" data-gif="assets/gifs/evergrace.gif" data-poster="assets/evergrace.webp" data-label="Возвращение Эвергрейса">
-              <img class="clip-media" src="assets/evergrace.webp" width="480" height="270" alt="Фрагмент боя «Возвращение Эвергрейса»" loading="lazy" decoding="async">
-              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Остановить гифку «Возвращение Эвергрейса»" hidden>Пауза</button>
+            <div class="clip-frame" data-video="assets/clips/evergrace.mp4" data-poster="assets/evergrace.webp" data-label="Возвращение Эвергрейса" data-meta="Конец боя · Механика" data-source="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1198s" data-source-label="Видео · 김상드 · 19:58–20:20 ↗">
+              <video class="clip-media" poster="assets/evergrace.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="Фрагмент боя «Возвращение Эвергрейса»"></video>
+              <button class="clip-expand" type="button" aria-label="Открыть «Возвращение Эвергрейса» в увеличенном плеере с замедлением"></button>
+              <button class="gif-toggle" type="button" aria-pressed="false" aria-label="Поставить на паузу «Возвращение Эвергрейса»" hidden>Пауза</button>
+              <span class="clip-expand-hint" aria-hidden="true">0.5× · Развернуть</span>
             </div>
             <div class="card-copy">
               <p class="card-meta"><span>Конец боя</span><span>Механика</span></p>
@@ -523,5 +575,26 @@
       </div>
     </div>
   </footer>
+  <dialog class="clip-modal" id="clip-modal" aria-labelledby="clip-modal-title">
+    <div class="clip-modal-head">
+      <div>
+        <p class="clip-modal-meta"></p>
+        <h3 class="clip-modal-title" id="clip-modal-title"></h3>
+      </div>
+      <button class="clip-modal-close" type="button" aria-label="Закрыть плеер">✕</button>
+    </div>
+    <div class="clip-modal-stage">
+      <video class="clip-modal-video" controls loop muted playsinline></video>
+    </div>
+    <div class="clip-modal-foot">
+      <div class="clip-modal-speeds" role="group" aria-label="Скорость воспроизведения">
+        <span class="clip-modal-speed-label">Скорость:</span>
+        <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" data-speed="0.75" aria-pressed="false">0.75×</button>
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+      </div>
+      <a class="clip-modal-source" href="#" target="_blank" rel="noopener noreferrer">Открыть на YouTube ↗</a>
+    </div>
+  </dialog>
 </body>
 </html>
