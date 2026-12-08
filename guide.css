@@ -49,13 +49,59 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.023em; }
 }
 .skip-link { position: absolute; transform: translateY(-200%); background: var(--bg); padding: 10px 16px; }
 .skip-link:focus { transform: none; }
-.brand { display: inline-flex; gap: 12px; align-items: center; min-height: 44px; text-decoration: none; font-weight: 660; }
+.brand { display: inline-flex; gap: 10px; align-items: center; min-height: 44px; text-decoration: none; font-weight: 660; }
 .brand-mark {
-  width: 15px;
-  height: 15px;
-  border: 1px solid var(--accent);
-  transform: rotate(45deg);
-  box-shadow: inset 0 0 0 3px var(--bg), inset 0 0 0 7px var(--accent);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  transition: transform .18s ease;
+}
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgb(255 58 28 / 28%)) drop-shadow(0 0 1px rgb(168 202 255 / 45%));
+  transition: filter .2s ease;
+}
+.brand-mark::before,
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+/* Radiant crimson-ember glow around Kazeros's exact eye positions (41% / 59% X, 59.6% Y) */
+.brand-mark::before {
+  background:
+    radial-gradient(circle at 43.2% 57.2%, rgb(255 68 28 / 95%) 0%, rgb(255 34 16 / 45%) 9%, transparent 24%),
+    radial-gradient(circle at 56.8% 57.2%, rgb(255 68 28 / 95%) 0%, rgb(255 34 16 / 45%) 9%, transparent 24%);
+  filter: blur(1.6px);
+  animation: kazeros-eye-bloom 2.8s ease-in-out infinite;
+}
+/* Crisp amber-white core glint & horizontal flare across both eyes */
+.brand-mark::after {
+  background:
+    radial-gradient(ellipse 14% 4% at 43.2% 57.2%, rgb(255 244 196 / 95%) 0%, rgb(255 96 42 / 55%) 42%, transparent 100%),
+    radial-gradient(ellipse 14% 4% at 56.8% 57.2%, rgb(255 244 196 / 95%) 0%, rgb(255 96 42 / 55%) 42%, transparent 100%);
+  animation: kazeros-eye-flare 2.8s ease-in-out infinite;
+}
+.brand:hover .brand-mark { transform: translateY(-1px) scale(1.04); }
+.brand:hover .brand-mark img {
+  filter: drop-shadow(0 0 10px rgb(255 68 32 / 58%)) drop-shadow(0 0 2px rgb(168 202 255 / 72%));
+}
+.brand:hover .brand-mark::before,
+.brand:hover .brand-mark::after { opacity: 1; }
+@keyframes kazeros-eye-bloom {
+  0%, 100% { opacity: .45; transform: scale(.92); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes kazeros-eye-flare {
+  0%, 100% { opacity: .5; transform: scaleX(.82); }
+  50% { opacity: 1; transform: scaleX(1.22); }
 }
 .nav-links { display: flex; gap: clamp(16px, 3.2vw, 48px); align-items: center; }
 .nav-links a { display: flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; font-size: .9375rem; }
