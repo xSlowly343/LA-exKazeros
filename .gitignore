@@ -1,0 +1,14 @@
+# Raw downloaded source video (too large for GitHub)
+*.mp4
+!assets/yuname-banner.mp4
+!remotion-banner/public/clips/*.mp4
+
+# Remotion dependencies & build artifacts
+remotion-banner/node_modules/
+remotion-banner/out/
+remotion-banner/.remotion/
+
+# Local OS / verification clutter
+.DS_Store
+Thumbs.db
+.taste-skill/

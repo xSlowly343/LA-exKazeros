@@ -4,8 +4,7 @@ const phaseLinks = [...document.querySelectorAll('[data-phase]')];
 const cards = [...document.querySelectorAll('.card[data-kind]')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = [...document.querySelectorAll('.phase')].map(setUpCarousel);
-let currentClip;
-let apiPromise;
+const animatedSlots = [...document.querySelectorAll('[data-gif]')].map(setUpGifSlot);
 
 function setUpCarousel(phase) {
   const rail = phase.querySelector('.card-list');
@@ -67,14 +66,86 @@ function setUpCarousel(phase) {
   return refresh;
 }
 
-function closeClip() {
-  if (!currentClip) return;
-  const { frame, player, trigger } = currentClip;
-  currentClip = undefined;
-  player?.destroy();
-  frame.querySelector('iframe')?.remove();
-  trigger.hidden = false;
+function setUpGifSlot(container) {
+  const img = container.querySelector('img');
+  const toggle = container.querySelector('.gif-toggle');
+  const card = container.closest('.card');
+  const gifSrc = container.dataset.gif;
+  const posterSrc = container.dataset.poster;
+  const label = container.dataset.label || 'анимация';
+
+  const slot = {
+    container,
+    img,
+    toggle,
+    card,
+    gifSrc,
+    posterSrc,
+    inView: false,
+    userPaused: reducedMotion.matches,
+    playing: false,
+    sync() {
+      const hidden = Boolean(slot.card?.hidden);
+      const shouldPlay = slot.inView && !slot.userPaused && !hidden;
+      const targetSrc = shouldPlay ? slot.gifSrc : slot.posterSrc;
+      if (slot.img.getAttribute('src') !== targetSrc) {
+        slot.img.setAttribute('src', targetSrc);
+      }
+      slot.playing = shouldPlay;
+      if (slot.toggle) {
+        slot.toggle.hidden = false;
+        slot.toggle.setAttribute('aria-pressed', String(slot.userPaused));
+        slot.toggle.textContent = slot.userPaused ? 'GIF' : 'Пауза';
+        slot.toggle.setAttribute(
+          'aria-label',
+          slot.userPaused ? `Запустить гифку «${label}»` : `Остановить гифку «${label}»`
+        );
+      }
+    }
+  };
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      slot.userPaused = !slot.userPaused;
+      if (!slot.userPaused) slot.inView = true;
+      slot.sync();
+    });
+  }
+
+  slot.sync();
+  return slot;
 }
+
+const slotByElement = new Map(animatedSlots.map((slot) => [slot.container, slot]));
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const slot = slotByElement.get(entry.target);
+        if (!slot) continue;
+        slot.inView = entry.isIntersecting;
+        slot.sync();
+      }
+    },
+    { rootMargin: '240px 140px', threshold: 0.01 }
+  );
+  for (const slot of animatedSlots) {
+    observer.observe(slot.container);
+  }
+} else {
+  for (const slot of animatedSlots) {
+    slot.inView = true;
+    slot.sync();
+  }
+}
+
+reducedMotion.addEventListener('change', (event) => {
+  for (const slot of animatedSlots) {
+    slot.userPaused = event.matches;
+    slot.sync();
+  }
+});
 
 function applyFilter(type) {
   for (const button of filterButtons) {
@@ -83,8 +154,8 @@ function applyFilter(type) {
   for (const card of cards) {
     card.hidden = type !== 'all' && card.dataset.kind !== type;
   }
-  if (currentClip?.frame.closest('.card').hidden) closeClip();
   for (const refresh of carousels) refresh();
+  for (const slot of animatedSlots) slot.sync();
 }
 
 function updatePhaseLinks() {
@@ -103,84 +174,6 @@ function updatePhaseLinks() {
   }
 }
 
-function loadPlayerApi() {
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (apiPromise) return apiPromise;
-
-  apiPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    const timeout = window.setTimeout(() => reject(new Error('YouTube API timeout')), 8000);
-    window.onYouTubeIframeAPIReady = () => {
-      window.clearTimeout(timeout);
-      resolve(window.YT);
-    };
-    script.addEventListener('error', () => {
-      window.clearTimeout(timeout);
-      reject(new Error('YouTube API unavailable'));
-    }, { once: true });
-    script.src = 'https://www.youtube.com/iframe_api';
-    document.head.append(script);
-  });
-
-  return apiPromise;
-}
-
-function makeIframe(clip, videoId, startSeconds, endSeconds) {
-  const iframe = document.createElement('iframe');
-  const url = new URL(`https://www.youtube-nocookie.com/embed/${videoId}`);
-  const parameters = {
-    start: startSeconds, end: endSeconds, autoplay: 1, mute: 1,
-    playsinline: 1, rel: 0, hl: 'ru', enablejsapi: 1
-  };
-  if (location.protocol === 'https:' || location.protocol === 'http:') {
-    parameters.origin = location.origin;
-  }
-  url.search = new URLSearchParams(parameters);
-  iframe.src = url;
-  iframe.title = clip.trigger.getAttribute('aria-label');
-  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  iframe.allowFullscreen = true;
-  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-  return iframe;
-}
-
-function showClip(trigger) {
-  closeClip();
-  const frame = trigger.closest('.clip-frame');
-  const error = frame.closest('.card').querySelector('.clip-error');
-  error.hidden = true;
-  const clip = { frame, trigger };
-  const videoId = trigger.dataset.video;
-  const startSeconds = Number(trigger.dataset.start);
-  const endSeconds = Number(trigger.dataset.end);
-  const iframe = makeIframe(clip, videoId, startSeconds, endSeconds);
-  currentClip = clip;
-  trigger.hidden = true;
-  frame.append(iframe);
-  iframe.focus({ preventScroll: true });
-
-  loadPlayerApi().then((YT) => {
-    if (currentClip !== clip) return;
-    clip.player = new YT.Player(iframe, {
-      events: {
-        onStateChange({ data, target }) {
-          if (currentClip === clip && data === YT.PlayerState.ENDED) {
-            target.loadVideoById({ videoId, startSeconds, endSeconds });
-          }
-        },
-        onError() {
-          if (currentClip !== clip) return;
-          closeClip();
-          error.hidden = false;
-          trigger.focus({ preventScroll: true });
-        }
-      }
-    });
-  }).catch(() => {
-    // The start and end times still apply when only the embedded player is available.
-  });
-}
-
 filters.hidden = false;
 filters.addEventListener('click', (event) => {
   const button = event.target.closest('[data-type-filter]');
@@ -188,12 +181,6 @@ filters.addEventListener('click', (event) => {
 });
 document.querySelectorAll('[data-nav-type]').forEach((link) => {
   link.addEventListener('click', () => applyFilter(link.dataset.navType));
-});
-document.querySelector('#guide').addEventListener('click', (event) => {
-  const trigger = event.target.closest('.clip-play');
-  if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  showClip(trigger);
 });
 window.addEventListener('hashchange', updatePhaseLinks);
 updatePhaseLinks();
