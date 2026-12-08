@@ -5,7 +5,7 @@
   "description": "10-second animated mini-banner for Yuname's Kazeros raid guide (Lost Ark)",
   "scripts": {
     "studio": "remotion studio",
-    "render:mp4": "remotion render YunameKazerosBanner ../assets/yuname-banner.mp4 --codec=h264 --crf=18",
+    "render:mp4": "remotion render YunameKazerosBanner ../assets/yuname-banner.mp4 --codec=h264 --crf=14 --scale=2",
     "render:gif": "remotion render YunameKazerosBanner ../assets/yuname-banner.gif --codec=gif --every-nth-frame=2 --number-of-gif-loops=0",
     "still": "remotion still YunameKazerosBanner"
   },
