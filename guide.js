@@ -4,7 +4,19 @@ const phaseLinks = [...document.querySelectorAll('[data-phase]')];
 const cards = [...document.querySelectorAll('.card[data-kind]')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const carousels = [...document.querySelectorAll('.phase')].map(setUpCarousel);
-const animatedSlots = [...document.querySelectorAll('[data-gif]')].map(setUpGifSlot);
+
+const modal = document.getElementById('clip-modal');
+const modalVideo = modal?.querySelector('.clip-modal-video');
+const modalTitle = modal?.querySelector('.clip-modal-title');
+const modalMeta = modal?.querySelector('.clip-modal-meta');
+const modalSource = modal?.querySelector('.clip-modal-source');
+const modalClose = modal?.querySelector('.clip-modal-close');
+const modalSpeedButtons = modal ? [...modal.querySelectorAll('[data-speed]')] : [];
+
+let modalOpen = false;
+let activeModalTrigger = null;
+
+const videoSlots = [...document.querySelectorAll('[data-video]')].map(setUpVideoSlot);
 
 function setUpCarousel(phase) {
   const rail = phase.querySelector('.card-list');
@@ -66,57 +78,148 @@ function setUpCarousel(phase) {
   return refresh;
 }
 
-function setUpGifSlot(container) {
-  const img = container.querySelector('img');
+function setUpVideoSlot(container) {
+  const video = container.querySelector('video');
   const toggle = container.querySelector('.gif-toggle');
+  const expand = container.querySelector('.clip-expand');
   const card = container.closest('.card');
-  const gifSrc = container.dataset.gif;
-  const posterSrc = container.dataset.poster;
-  const label = container.dataset.label || 'анимация';
+  const videoSrc = container.dataset.video;
+  const label = container.dataset.label || 'фрагмент боя';
 
   const slot = {
     container,
-    img,
+    video,
     toggle,
     card,
-    gifSrc,
-    posterSrc,
+    videoSrc,
+    label,
+    loaded: false,
     inView: false,
     userPaused: reducedMotion.matches,
-    playing: false,
+    ensureSource() {
+      if (slot.loaded || !slot.videoSrc) return;
+      slot.video.src = slot.videoSrc;
+      slot.loaded = true;
+    },
     sync() {
       const hidden = Boolean(slot.card?.hidden);
-      const shouldPlay = slot.inView && !slot.userPaused && !hidden;
-      const targetSrc = shouldPlay ? slot.gifSrc : slot.posterSrc;
-      if (slot.img.getAttribute('src') !== targetSrc) {
-        slot.img.setAttribute('src', targetSrc);
+      const shouldPlay = slot.inView && !slot.userPaused && !hidden && !modalOpen;
+
+      if (shouldPlay) {
+        slot.ensureSource();
+        const p = slot.video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else if (!slot.video.paused) {
+        slot.video.pause();
       }
-      slot.playing = shouldPlay;
+
       if (slot.toggle) {
         slot.toggle.hidden = false;
         slot.toggle.setAttribute('aria-pressed', String(slot.userPaused));
-        slot.toggle.textContent = slot.userPaused ? 'GIF' : 'Пауза';
+        slot.toggle.textContent = slot.userPaused ? 'Старт' : 'Пауза';
         slot.toggle.setAttribute(
           'aria-label',
-          slot.userPaused ? `Запустить гифку «${label}»` : `Остановить гифку «${label}»`
+          slot.userPaused ? `Запустить «${label}»` : `Поставить на паузу «${label}»`
         );
       }
     }
   };
 
   if (toggle) {
-    toggle.addEventListener('click', () => {
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
       slot.userPaused = !slot.userPaused;
       if (!slot.userPaused) slot.inView = true;
       slot.sync();
     });
   }
 
+  if (expand && modal) {
+    expand.addEventListener('click', () => openClipModal(slot, expand));
+  }
+
   slot.sync();
   return slot;
 }
 
-const slotByElement = new Map(animatedSlots.map((slot) => [slot.container, slot]));
+function setModalSpeed(rate) {
+  if (!modalVideo) return;
+  modalVideo.playbackRate = rate;
+  for (const button of modalSpeedButtons) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.speed) === rate));
+  }
+}
+
+function openClipModal(slot, trigger) {
+  if (!modal || !modalVideo) return;
+  modalOpen = true;
+  activeModalTrigger = trigger;
+  for (const s of videoSlots) s.sync();
+
+  const startTime = Number.isFinite(slot.video.currentTime) ? slot.video.currentTime : 0;
+  modalMeta.textContent = slot.container.dataset.meta || '';
+  modalTitle.textContent = slot.label;
+  if (modalSource) {
+    modalSource.href = slot.container.dataset.source || '#';
+    modalSource.textContent = slot.container.dataset.sourceLabel || 'Открыть на YouTube ↗';
+  }
+
+  modalVideo.poster = slot.container.dataset.poster || '';
+  if (modalVideo.getAttribute('src') !== slot.videoSrc) {
+    modalVideo.setAttribute('src', slot.videoSrc);
+  }
+  setModalSpeed(1);
+
+  const seekAndPlay = () => {
+    if (startTime > 0 && modalVideo.duration && startTime < modalVideo.duration) {
+      modalVideo.currentTime = startTime;
+    }
+    const p = modalVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  };
+
+  if (modalVideo.readyState >= 1) {
+    seekAndPlay();
+  } else {
+    modalVideo.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+  }
+
+  modal.showModal();
+  modalClose?.focus({ preventScroll: true });
+}
+
+function closeClipModal() {
+  if (!modal || !modal.open) return;
+  modal.close();
+}
+
+if (modal) {
+  modal.addEventListener('close', () => {
+    modalOpen = false;
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.removeAttribute('src');
+      modalVideo.load();
+    }
+    for (const s of videoSlots) s.sync();
+    activeModalTrigger?.focus({ preventScroll: true });
+    activeModalTrigger = null;
+  });
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeClipModal();
+  });
+
+  modalClose?.addEventListener('click', closeClipModal);
+
+  for (const button of modalSpeedButtons) {
+    button.addEventListener('click', () => {
+      setModalSpeed(Number(button.dataset.speed));
+    });
+  }
+}
+
+const slotByElement = new Map(videoSlots.map((slot) => [slot.container, slot]));
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
@@ -128,20 +231,20 @@ if ('IntersectionObserver' in window) {
         slot.sync();
       }
     },
-    { rootMargin: '240px 140px', threshold: 0.01 }
+    { rootMargin: '260px 160px', threshold: 0.01 }
   );
-  for (const slot of animatedSlots) {
+  for (const slot of videoSlots) {
     observer.observe(slot.container);
   }
 } else {
-  for (const slot of animatedSlots) {
+  for (const slot of videoSlots) {
     slot.inView = true;
     slot.sync();
   }
 }
 
 reducedMotion.addEventListener('change', (event) => {
-  for (const slot of animatedSlots) {
+  for (const slot of videoSlots) {
     slot.userPaused = event.matches;
     slot.sync();
   }
@@ -155,7 +258,7 @@ function applyFilter(type) {
     card.hidden = type !== 'all' && card.dataset.kind !== type;
   }
   for (const refresh of carousels) refresh();
-  for (const slot of animatedSlots) slot.sync();
+  for (const slot of videoSlots) slot.sync();
 }
 
 function updatePhaseLinks() {

@@ -1,6 +1,7 @@
 # Raw downloaded source video (too large for GitHub)
 *.mp4
 !assets/yuname-banner.mp4
+!assets/clips/*.mp4
 !remotion-banner/public/clips/*.mp4
 
 # Remotion dependencies & build artifacts
