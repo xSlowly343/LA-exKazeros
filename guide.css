@@ -85,7 +85,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); letter-spacing: -.023em; }
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #110f0d 16%, #110f0dec 28%, #110f0d20 66%, transparent),
+  background: linear-gradient(90deg, #110f0d 24%, #110f0dec 32%, #110f0d20 66%, transparent),
     linear-gradient(0deg, #110f0d 0%, #110f0d27 40%, transparent 65%);
 }
 .hero-layout { display: grid; grid-template-rows: 1fr auto; }
