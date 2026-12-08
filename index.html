@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ru" data-type="software" data-radius="sharp" data-buttons="solid" data-motion="quiet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="theme-color" content="#110f0d">
+  <title>Казерос Экстрим — Финал. Судный день | Lost Ark</title>
+  <meta name="description" content="Русский гайд по экстрим-версии «Финал. Судный день» в Lost Ark. Отличия режима, механики и атаки Казероса с клипами из корейской версии.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Казерос Экстрим — Финал. Судный день">
+  <meta property="og:description" content="Гайд по героическому экстрим-рейду с клипами и короткими инструкциями по каждой фазе.">
+  <meta property="og:image" content="assets/kazeros.webp">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..700&amp;family=Oswald:wght@400..700&amp;display=swap">
+  <link rel="stylesheet" href="guide.css">
+  <script src="guide.js" defer></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="skip-link" href="#main">К содержанию</a>
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"></span>LA-exKazeros</a>
+      <nav class="nav-links" aria-label="Разделы гайда">
+        <a href="#differences">Отличия</a>
+        <a href="#ground" data-nav-type="mechanic">Механики</a>
+        <a href="#ground" data-nav-type="attack">Атаки</a>
+        <a href="#sources">Источники</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero hero--photo" aria-labelledby="raid-title" data-enter>
+      <img class="hero-art" src="assets/kazeros.webp" alt="" width="1280" height="700" fetchpriority="high">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Lost Ark <span> / </span> Финал. Судный день</p>
+          <h1 id="raid-title">Казерос <em>Экстрим</em></h1>
+          <p class="hero-lead">Главные отличия, механики и атаки героического рейда. В каждой карточке — короткий фрагмент боя и подсказка, что делать.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#ground">Смотреть механики <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#differences">Отличия режима</a>
+          </div>
+        </div>
+        <div class="hero-meta" aria-label="Сведения о рейде">
+          <div><strong>8 игроков</strong><span>Состав рейда</span></div>
+          <div><strong>3 фазы</strong><span>Вторая часть Финала</span></div>
+          <div><strong>Декабрь 2026</strong><span>По плану lostark.ru</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="differences" id="differences" aria-labelledby="differences-title">
+      <div class="wrap">
+        <h2 id="differences-title">Что меняется в экстриме</h2>
+        <div class="difference-grid">
+          <article>
+            <h3>Сразу со вторых врат</h3>
+            <p>Бой начинается с Казероса на поверхности (2‑1), продолжается в песках и переходит к 2‑2 и 2‑3. Первые врата стандартного «Судного дня» пропускаются.</p>
+          </article>
+          <article>
+            <h3>Новые атаки и тайминги</h3>
+            <p>С 900 полосок Казерос повторяет двойной точный блок с лучом. В 2‑2 появляются изменённые приказы, а в 2‑3 появляется «Прожектор».</p>
+          </article>
+          <article>
+            <h3>Две сложности в RU</h3>
+            <p>Для российского «Финала» издатель подтвердил отсутствие кошмарной сложности. Ниже — данные обычной и героической версии по корейскому патчноуту.</p>
+          </article>
+        </div>
+        <dl class="difficulty-data">
+          <div><dt>Героическая</dt><dd><strong>1770+</strong> уровень снаряжения в KR</dd></div>
+          <div><dt>Обычная</dt><dd><strong>1730+</strong> уровень снаряжения в KR</dd></div>
+        </dl>
+        <p class="difficulty-note">В корейской версии на обычной сложности у босса меньше здоровья. Структура боя и возрождения без лимита общие для обеих сложностей. Декабрьский выпуск указан в российской дорожной карте. Уровни входа и правила боя сверены по корейской версии.</p>
+        <p class="inline-sources"><a href="https://lostark.ru/news/2659">Дорожная карта RU ↗</a><a href="https://lostark.ru/news/2702">Сложности в RU ↗</a><a href="https://www.inven.co.kr/board/lostark/4820/9700">Патчноут KR ↗</a></p>
+      </div>
+    </section>
+    <section class="catalog" id="guide" aria-labelledby="catalog-title">
+      <div class="wrap">
+        <h2 id="catalog-title">Механики и атаки</h2>
+        <p class="catalog-lead">Пороги в карточках показывают оставшиеся полоски здоровья босса.</p>
+        <div class="catalog-controls">
+          <nav class="phase-nav" aria-label="Фазы боя">
+            <a href="#ground" data-phase="ground"><b>2‑1</b> Поверхность</a>
+            <a href="#sand" data-phase="sand"><b>2‑1</b> Пески</a>
+            <a href="#second" data-phase="second"><b>2‑2</b> Казерос</a>
+            <a href="#third" data-phase="third"><b>2‑3</b> Финал</a>
+          </nav>
+          <div class="filters" aria-label="Тип карточки" hidden>
+            <button type="button" data-type-filter="all" aria-pressed="true">Все</button>
+            <button type="button" data-type-filter="mechanic" aria-pressed="false">Механики</button>
+            <button type="button" data-type-filter="attack" aria-pressed="false">Атаки</button>
+          </div>
+        </div>
+        <section class="phase" id="ground" aria-labelledby="ground-title">
+          <h3 class="phase-heading" id="ground-title"><span>2‑1</span> Поверхность</h3>
+          <div class="card-list">
+          <article class="card" id="clash" data-kind="mechanic" aria-labelledby="clash-title">
+            <div class="clip-frame">
+              <img src="assets/clash.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=23s" data-video="Wer4tD9L3dY" data-start="23" data-end="32" aria-label="Смотреть фрагмент «Принудительное столкновение»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>950 HP</span><span>Механика</span></p>
+              <h4 id="clash-title">Принудительное столкновение</h4>
+              <dl><dt>Как распознать</dt><dd>Казерос выбирает одного игрока и сразу втягивает его в столкновение.</dd><dt>Что делать</dt><dd>Выбранный игрок жмёт Q по подсказке. Остальные заходят за спину босса и продолжают наносить урон.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=23s" aria-label="К записи «Принудительное столкновение», 0:23">김상드 · 0:23 ↗</a>
+          </article>
+          <article class="card" id="double-guard" data-kind="attack" aria-labelledby="double-guard-title">
+            <div class="clip-frame">
+              <img src="assets/double-guard.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=34s" data-video="Wer4tD9L3dY" data-start="34" data-end="48" aria-label="Смотреть фрагмент «Два блока и луч»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>С 900 HP</span><span>Атака</span></p>
+              <h4 id="double-guard-title">Два блока и луч</h4>
+              <dl><dt>Как распознать</dt><dd>Красная вспышка перед прыжком. После приземления следуют два удара под точный блок и луч перед боссом.</dd><dt>Что делать</dt><dd>Заблокируйте оба удара по очереди, затем уйдите с линии луча вбок. После первого появления атака повторяется.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=34s" aria-label="К записи «Два блока и луч», 0:34">김상드 · 0:34 ↗</a>
+          </article>
+          <article class="card" id="stones" data-kind="mechanic" aria-labelledby="stones-title">
+            <div class="clip-frame">
+              <img src="assets/stones.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=70s" data-video="Wer4tD9L3dY" data-start="70" data-end="94" aria-label="Смотреть фрагмент «Камни и телекинез»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>850 HP</span><span>Механика</span></p>
+              <h4 id="stones-title">Камни и телекинез</h4>
+              <dl><dt>Как распознать</dt><dd>Арена покрывается секторами и личными зонами телекинеза. Часть камней разрушается.</dd><dt>Что делать</dt><dd>Разойдитесь по позициям ×3 / ×3+1. После серии зон спрячьтесь за уцелевшим камнем от последней жёлтой волны.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=70s" aria-label="К записи «Камни и телекинез», 1:10">김상드 · 1:10 ↗</a>
+          </article>
+          <article class="card" id="freeze" data-kind="mechanic" aria-labelledby="freeze-title">
+            <div class="clip-frame">
+              <img src="assets/freeze.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=119s" data-video="Wer4tD9L3dY" data-start="119" data-end="140" aria-label="Смотреть фрагмент «Приказ остановиться»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>800 HP</span><span>Механика</span></p>
+              <h4 id="freeze-title">Приказ остановиться</h4>
+              <dl><dt>Как распознать</dt><dd>Под ногами босса расходится красная круговая волна.</dd><dt>Что делать</dt><dd>Соберитесь справа от Казероса. Когда расходится волна, остановитесь. Между волнами уклоняйтесь от сфер.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=119s" aria-label="К записи «Приказ остановиться», 1:59">김상드 · 1:59 ↗</a>
+          </article>
+          <article class="card" id="triple-guard" data-kind="attack" aria-labelledby="triple-guard-title">
+            <div class="clip-frame">
+              <img src="assets/triple-guard.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=150s" data-video="Wer4tD9L3dY" data-start="150" data-end="163" aria-label="Смотреть фрагмент «Три удара по цели»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>750 HP</span><span>Атака</span></p>
+              <h4 id="triple-guard-title">Три удара по цели</h4>
+              <dl><dt>Как распознать</dt><dd>Всех стягивает к боссу. Экран одного игрока окрашивается по краям красным.</dd><dt>Что делать</dt><dd>Отмеченный игрок смотрит на Казероса и выполняет три точных блока. Остальные бьют босса со спины.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=150s" aria-label="К записи «Три удара по цели», 2:30">김상드 · 2:30 ↗</a>
+          </article>
+          <article class="card" id="black-hole" data-kind="mechanic" aria-labelledby="black-hole-title">
+            <div class="clip-frame">
+              <img src="assets/black-hole.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=166s" data-video="Wer4tD9L3dY" data-start="166" data-end="194" aria-label="Смотреть фрагмент «Чёрная дыра»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>700 HP</span><span>Механика</span></p>
+              <h4 id="black-hole-title">Чёрная дыра</h4>
+              <dl><dt>Как распознать</dt><dd>Босс ведёт за целью прямые полосы телекинеза, затем пытается схватить её.</dd><dt>Что делать</dt><dd>Цель укладывает полосы рядом друг с другом. Уклонитесь от рывка и захвата, затем подойдите к боссу и сбейте шкалу изнурения.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=166s" aria-label="К записи «Чёрная дыра», 2:46">김상드 · 2:46 ↗</a>
+          </article>
+          <article class="card" id="broken-arena" data-kind="mechanic" aria-labelledby="broken-arena-title">
+            <div class="clip-frame">
+              <img src="assets/broken-arena.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=198s" data-video="Wer4tD9L3dY" data-start="198" data-end="229" aria-label="Смотреть фрагмент «Каменные колонны»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>После 700 HP</span><span>Механика</span></p>
+              <h4 id="broken-arena-title">Каменные колонны</h4>
+              <dl><dt>Как распознать</dt><dd>Арена раскалывается. В босса можно вносить изнурение, между игроками пролетают колонны.</dd><dt>Что делать</dt><dd>Уклоняйтесь от колонн и сбейте шкалу. После этого распределитесь по бокам и разбейте красные сектора.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=198s" aria-label="К записи «Каменные колонны», 3:18">김상드 · 3:18 ↗</a>
+          </article>
+          <article class="card" id="wall" data-kind="mechanic" aria-labelledby="wall-title">
+            <div class="clip-frame">
+              <img src="assets/wall.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=320s" data-video="Wer4tD9L3dY" data-start="320" data-end="345" aria-label="Смотреть фрагмент «Два изнурения и столкновение»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>После красных линий</span><span>Механика</span></p>
+              <h4 id="wall-title">Два изнурения и столкновение</h4>
+              <dl><dt>Как распознать</dt><dd>Казерос возвращается в центр. После первого изнурения появляется кольцевая зона.</dd><dt>Что делать</dt><dd>У головы босса проведите два изнурения, уклонитесь от кольца и выполните столкновение. У стены дайте контратаку, а цель уводит удар к камню.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=320s" aria-label="К записи «Два изнурения и столкновение», 5:20">김상드 · 5:20 ↗</a>
+          </article>
+          <article class="card" id="wire" data-kind="attack" aria-labelledby="wire-title">
+            <div class="clip-frame">
+              <img src="assets/wire.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=386s" data-video="Wer4tD9L3dY" data-start="386" data-end="409" aria-label="Смотреть фрагмент «Прыжок на тросе»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>После столкновения у стены</span><span>Атака</span></p>
+              <h4 id="wire-title">Прыжок на тросе</h4>
+              <dl><dt>Как распознать</dt><dd>Казерос рисует звезду либо треугольники на полу.</dd><dt>Что делать</dt><dd>При звезде прижмитесь к боссу и воспользуйтесь тросом. Спускайтесь по A после вихря. При треугольниках отойдите к стене и после троса спускайтесь сразу.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=386s" aria-label="К записи «Прыжок на тросе», 6:26">김상드 · 6:26 ↗</a>
+          </article>
+          </div>
+        </section>
+        <section class="phase" id="sand" aria-labelledby="sand-title">
+          <h3 class="phase-heading" id="sand-title"><span>2‑1</span> Пески</h3>
+          <div class="card-list">
+          <article class="card" id="shoulder" data-kind="attack" aria-labelledby="shoulder-title">
+            <div class="clip-frame">
+              <img src="assets/shoulder.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=495s" data-video="Wer4tD9L3dY" data-start="495" data-end="525" aria-label="Смотреть фрагмент «Таран и групповая контратака»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Песок</span><span>Атака</span></p>
+              <h4 id="shoulder-title">Таран и групповая контратака</h4>
+              <dl><dt>Как распознать</dt><dd>Казерос взлетает, затем выбирает одного игрока для точного блока.</dd><dt>Что делать</dt><dd>Разойдитесь ×3 / ×3+1. После успешного блока цель уходит к своим. Босс разворачивается, минимум трое дают групповую контратаку. Затем идут ещё два точных блока.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=495s" aria-label="К записи «Таран и групповая контратака», 8:15">김상드 · 8:15 ↗</a>
+          </article>
+          <article class="card" id="square" data-kind="mechanic" aria-labelledby="square-title">
+            <div class="clip-frame">
+              <img src="assets/square.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=552s" data-video="Wer4tD9L3dY" data-start="552" data-end="577" aria-label="Смотреть фрагмент «Квадратная арена»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Песок</span><span>Механика</span></p>
+              <h4 id="square-title">Квадратная арена</h4>
+              <dl><dt>Как распознать</dt><dd>Босс выпускает красную ауру, пол вспыхивает синим.</dd><dt>Что делать</dt><dd>Подготовьте иммунитет к оглушению. Сделайте точный блок, встаньте за боссом и сместитесь в безопасную сторону. Следите за повтором ауры при выходе из квадрата.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=552s" aria-label="К записи «Квадратная арена», 9:12">김상드 · 9:12 ↗</a>
+          </article>
+          <article class="card" id="laser" data-kind="attack" aria-labelledby="laser-title">
+            <div class="clip-frame">
+              <img src="assets/laser.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=632s" data-video="Wer4tD9L3dY" data-start="632" data-end="648" aria-label="Смотреть фрагмент «Луч и трос»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Песок</span><span>Атака</span></p>
+              <h4 id="laser-title">Луч и трос</h4>
+              <dl><dt>Как распознать</dt><dd>Казерос отскакивает и выпускает широкий луч.</dd><dt>Что делать</dt><dd>Уйдите за спину. Когда Казерос ударит по центру, воспользуйтесь тросом и уйдите с линии последнего удара.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=632s" aria-label="К записи «Луч и трос», 10:32">김상드 · 10:32 ↗</a>
+          </article>
+          <article class="card" id="sand-break" data-kind="mechanic" aria-labelledby="sand-break-title">
+            <div class="clip-frame">
+              <img src="assets/sand-break.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=651s" data-video="Wer4tD9L3dY" data-start="651" data-end="673" aria-label="Смотреть фрагмент «Три сектора в песках»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Полная шкала ярости</span><span>Механика</span></p>
+              <h4 id="sand-break-title">Три сектора в песках</h4>
+              <dl><dt>Как распознать</dt><dd>После опустошения шкалы ярости появляются три сектора, которые нужно разрушить уроном.</dd><dt>Что делать</dt><dd>Первая группа ломает левый сектор, вторая правый. Затем обе сходятся на центральном.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=651s" aria-label="К записи «Три сектора в песках», 10:51">김상드 · 10:51 ↗</a>
+          </article>
+          </div>
+        </section>
+        <section class="phase" id="second" aria-labelledby="second-title">
+          <h3 class="phase-heading" id="second-title"><span>2‑2</span> Казерос</h3>
+          <p class="phase-intro">Между 2‑1 и 2‑2 доступна зона подготовки. В ней можно обновить расходники.</p>
+          <div class="card-list">
+          <article class="card" id="commands" data-kind="mechanic" aria-labelledby="commands-title">
+            <div class="clip-frame">
+              <img src="assets/commands.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=702s" data-video="Wer4tD9L3dY" data-start="702" data-end="728" aria-label="Смотреть фрагмент «Приказ «Контроль»»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>600 или 150 HP</span><span>Механика</span></p>
+              <h4 id="commands-title">Приказ «Контроль»</h4>
+              <dl><dt>Как распознать</dt><dd>Босс отпрыгивает, открывает контратаку, а затем трижды перемещается, оставляя цветные силуэты.</dd><dt>Что делать</dt><dd>После первой контратаки запомните цвет третьего силуэта. Вторую контратаку давайте, если цвет финальной зоны совпал с цветом силуэта. Иначе уходите за спину.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=702s" aria-label="К записи «Приказ «Контроль»», 11:42">김상드 · 11:42 ↗</a>
+          </article>
+          <article class="card" id="submission" data-kind="mechanic" aria-labelledby="submission-title">
+            <div class="clip-frame">
+              <img src="assets/submission.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=763s" data-video="Wer4tD9L3dY" data-start="763" data-end="793" aria-label="Смотреть фрагмент «Приказ «Подчинение»»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>600 или 150 HP</span><span>Механика</span></p>
+              <h4 id="submission-title">Приказ «Подчинение»</h4>
+              <dl><dt>Как распознать</dt><dd>На 150 HP появляется тот из двух приказов, которого не было на 600 HP. В «Подчинении» контратаки чередуются с точными блоками.</dd><dt>Что делать</dt><dd>Первый контратакующий получает сброс перезарядки и ведёт цепочку контратак. На блоке смотрите в точку, где босс стоял до отпрыга. Завершите цепочку групповой контратакой.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=763s" aria-label="К записи «Приказ «Подчинение»», 12:43">김상드 · 12:43 ↗</a>
+          </article>
+          <article class="card" id="rage" data-kind="mechanic" aria-labelledby="rage-title">
+            <div class="clip-frame">
+              <img src="assets/rage.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=824s" data-video="Wer4tD9L3dY" data-start="824" data-end="836" aria-label="Смотреть фрагмент «Проверка урона»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>500 HP</span><span>Механика</span></p>
+              <h4 id="rage-title">Проверка урона</h4>
+              <dl><dt>Как распознать</dt><dd>Под полосой здоровья появляется шкала ярости с ограничением по времени.</dd><dt>Что делать</dt><dd>Скоординируйте усиления и снимите шкалу уроном. По корейскому гайду, провал приближает берсерк на минуту.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=824s" aria-label="К записи «Проверка урона», 13:44">김상드 · 13:44 ↗</a>
+          </article>
+          <article class="card" id="shields" data-kind="mechanic" aria-labelledby="shields-title">
+            <div class="clip-frame">
+              <img src="assets/shields.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=837s" data-video="Wer4tD9L3dY" data-start="837" data-end="863" aria-label="Смотреть фрагмент «Два щита и два изнурения»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Около 310 HP</span><span>Механика</span></p>
+              <h4 id="shields-title">Два щита и два изнурения</h4>
+              <dl><dt>Как распознать</dt><dd>После секторов открывается первый щит. При смене картинки на чёрно-белую две сферы сходятся и взрываются.</dd><dt>Что делать</dt><dd>Снимите щит и первую шкалу изнурения. Развернитесь к взрыву и выполните точный блок. После возвращения цвета повторите изнурение и разбейте второй щит.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=837s" aria-label="К записи «Два щита и два изнурения», 13:57">김상드 · 13:57 ↗</a>
+          </article>
+          <article class="card" id="launch" data-kind="attack" aria-labelledby="launch-title">
+            <div class="clip-frame">
+              <img src="assets/launch.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=904s" data-video="Wer4tD9L3dY" data-start="904" data-end="925" aria-label="Смотреть фрагмент «Телекинез в воздухе»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>По таймеру</span><span>Атака</span></p>
+              <h4 id="launch-title">Телекинез в воздухе</h4>
+              <dl><dt>Как распознать</dt><dd>Перед боссом появляется эффект разбитого стекла. Игроков подбрасывает.</dd><dt>Что делать</dt><dd>Наведитесь в безопасный сектор и щёлкните мышью, чтобы переместиться. Если босс смотрит на 12 часов, безопасны 11 и 5. Приземлившись, повернитесь к нему для точного блока.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=904s" aria-label="К записи «Телекинез в воздухе», 15:04">김상드 · 15:04 ↗</a>
+          </article>
+          <article class="card" id="marks" data-kind="mechanic" aria-labelledby="marks-title">
+            <div class="clip-frame">
+              <img src="assets/marks.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=945s" data-video="Wer4tD9L3dY" data-start="945" data-end="960" aria-label="Смотреть фрагмент «Цветные метки»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Полная шкала</span><span>Механика</span></p>
+              <h4 id="marks-title">Цветные метки</h4>
+              <dl><dt>Как распознать</dt><dd>Казерос уходит в центр. Двое получают красные метки, ещё двое синие.</dd><dt>Что делать</dt><dd>Отмеченные собираются в центре, затем игроки с жёлтыми метками встают рядом. Последняя цель направляет выстрел на 12 часов и выполняет точный блок.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=945s" aria-label="К записи «Цветные метки», 15:45">김상드 · 15:45 ↗</a>
+          </article>
+          <article class="card" id="outer-ring" data-kind="attack" aria-labelledby="outer-ring-title">
+            <div class="clip-frame">
+              <img src="assets/outer-ring.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1013s" data-video="Wer4tD9L3dY" data-start="1013" data-end="1032" aria-label="Смотреть фрагмент «Красное кольцо и сферы»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>В течение фазы</span><span>Атака</span></p>
+              <h4 id="outer-ring-title">Красное кольцо и сферы</h4>
+              <dl><dt>Как распознать</dt><dd>По краю загорается красное кольцо, Казерос готовит взмах.</dd><dt>Что делать</dt><dd>Отойдите от босса и найдите узкий безопасный сектор. После взмаха вернитесь внутрь, уклоняясь от втягиваемых сфер.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1013s" aria-label="К записи «Красное кольцо и сферы», 16:53">김상드 · 16:53 ↗</a>
+          </article>
+          </div>
+        </section>
+        <section class="phase" id="third" aria-labelledby="third-title">
+          <h3 class="phase-heading" id="third-title"><span>2‑3</span> Финал</h3>
+          <p class="phase-intro">Полоса HP скрыта. Следите за таймером берсерка, шкалой ярости и сигналами босса.</p>
+          <div class="card-list">
+          <article class="card" id="final-rage" data-kind="mechanic" aria-labelledby="final-rage-title">
+            <div class="clip-frame">
+              <img src="assets/final-rage.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1046s" data-video="Wer4tD9L3dY" data-start="1046" data-end="1058" aria-label="Смотреть фрагмент «Проверка урона в финале»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>По ходу фазы</span><span>Механика</span></p>
+              <h4 id="final-rage-title">Проверка урона в финале</h4>
+              <dl><dt>Как распознать</dt><dd>Под скрытым здоровьем появляется шкала ярости.</dd><dt>Что делать</dt><dd>Снимите шкалу уроном за отведённое время. Согласуйте усиления с лидером рейда.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1046s" aria-label="К записи «Проверка урона в финале», 17:26">김상드 · 17:26 ↗</a>
+          </article>
+          <article class="card" id="sacrifice" data-kind="mechanic" aria-labelledby="sacrifice-title">
+            <div class="clip-frame">
+              <img src="assets/sacrifice.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1058s" data-video="Wer4tD9L3dY" data-start="1058" data-end="1078" aria-label="Смотреть фрагмент «Жертва в разломе»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>По ходу фазы</span><span>Механика</span></p>
+              <h4 id="sacrifice-title">Жертва в разломе</h4>
+              <dl><dt>Как распознать</dt><dd>Перед боссом появляется чёрная сфера.</dd><dt>Что делать</dt><dd>В сферу входит один заранее назначенный игрок. Остальные уклоняются от секторов, выполняют точный блок и групповую контратаку, затем добивают шкалу изнурения.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1058s" aria-label="К записи «Жертва в разломе», 17:38">김상드 · 17:38 ↗</a>
+          </article>
+          <article class="card" id="spotlight" data-kind="attack" aria-labelledby="spotlight-title">
+            <div class="clip-frame">
+              <img src="assets/spotlight.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1079s" data-video="Wer4tD9L3dY" data-start="1079" data-end="1104" aria-label="Смотреть фрагмент «Прожектор»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>По таймеру</span><span>Атака</span></p>
+              <h4 id="spotlight-title">Прожектор</h4>
+              <dl><dt>Как распознать</dt><dd>Арена темнеет и свет выделяет одного игрока. Казерос появляется из темноты.</dd><dt>Что делать</dt><dd>Разойдитесь ×3 / ×3+1. Выбранный игрок ловит точный блок либо уклоняется от рывка и даёт контратаку. Всего четыре выхода.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1079s" aria-label="К записи «Прожектор», 17:59">김상드 · 17:59 ↗</a>
+          </article>
+          <article class="card" id="three-sectors" data-kind="mechanic" aria-labelledby="three-sectors-title">
+            <div class="clip-frame">
+              <img src="assets/three-sectors.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1125s" data-video="Wer4tD9L3dY" data-start="1125" data-end="1149" aria-label="Смотреть фрагмент «Три сектора»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Полная шкала</span><span>Механика</span></p>
+              <h4 id="three-sectors-title">Три сектора</h4>
+              <dl><dt>Как распознать</dt><dd>Босс уходит в центр. Разрушаемые зоны появляются слева, справа и сверху.</dd><dt>Что делать</dt><dd>Первая группа идёт влево, вторая вправо, затем обе идут наверх. В секторах, которые не разбили, после атаки остаются дополнительные провалы.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1125s" aria-label="К записи «Три сектора», 18:45">김상드 · 18:45 ↗</a>
+          </article>
+          <article class="card" id="purple-orbs" data-kind="attack" aria-labelledby="purple-orbs-title">
+            <div class="clip-frame">
+              <img src="assets/purple-orbs.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1163s" data-video="Wer4tD9L3dY" data-start="1163" data-end="1184" aria-label="Смотреть фрагмент «Сферы и быстрый блок»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>В течение фазы</span><span>Атака</span></p>
+              <h4 id="purple-orbs-title">Сферы и быстрый блок</h4>
+              <dl><dt>Как распознать</dt><dd>Сверху падают фиолетовые сферы. Сразу после них мелькает жёлтый сигнал.</dd><dt>Что делать</dt><dd>Сразу выполните точный блок. Уклоняйтесь от секторов и вносите изнурение в паузах. Блоки и секторы чередуются.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1163s" aria-label="К записи «Сферы и быстрый блок», 19:23">김상드 · 19:23 ↗</a>
+          </article>
+          <article class="card" id="evergrace" data-kind="mechanic" aria-labelledby="evergrace-title">
+            <div class="clip-frame">
+              <img src="assets/evergrace.webp" width="320" height="180" alt="" loading="lazy" decoding="async">
+              <a class="clip-play" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1198s" data-video="Wer4tD9L3dY" data-start="1198" data-end="1220" aria-label="Смотреть фрагмент «Возвращение Эвергрейса»">Смотреть фрагмент</a>
+            </div>
+            <div class="card-copy">
+              <p class="card-meta"><span>Конец боя</span><span>Механика</span></p>
+              <h4 id="evergrace-title">Возвращение Эвергрейса</h4>
+              <dl><dt>Как распознать</dt><dd>В конце группа падает, после чего Эвергрейс поднимает игроков.</dd><dt>Что делать</dt><dd>Когда Казерос расправляет руки, а экран светлеет, лидер может вызвать скрытого Амана. После возвращения в бой добейте Казероса.</dd></dl>
+            </div>
+            <p class="clip-error" hidden role="status">Видео недоступно в плеере. Откройте запись по таймкоду.</p>
+            <a class="clip-source" href="https://www.youtube.com/watch?v=Wer4tD9L3dY&amp;t=1198s" aria-label="К записи «Возвращение Эвергрейса», 19:58">김상드 · 19:58 ↗</a>
+          </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer id="sources">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Источники</h2>
+        <p>Фанатский гайд по Lost Ark. Игра и изображения принадлежат Smilegate.</p>
+      </div>
+      <div>
+        <h3>Событие в России</h3>
+        <ul><li><a href="https://lostark.ru/news/2659">План обновлений</a></li><li><a href="https://lostark.ru/news/2702">«Забытые легенды»</a></li></ul>
+      </div>
+      <div>
+        <h3>Бой в Корее</h3>
+        <ul><li><a href="https://lostark.game.onstove.com/Event/Update/260923">Официальная страница экстрима</a></li><li><a href="https://www.inven.co.kr/board/lostark/4820/9700">Патчноут от 21 октября</a></li><li><a href="https://www.lobal.kr/tips/raid/raid-boss-guide/kazeroth-extreme">Справочник Lobal</a></li></ul>
+      </div>
+      <div>
+        <h3>Записи боя</h3>
+        <ul><li><a href="https://www.youtube.com/watch?v=Wer4tD9L3dY">김상드 · клипы и разбор</a></li><li><a href="https://www.youtube.com/watch?v=XoAouFdlvaA">바보온돌 · разбор</a></li></ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
