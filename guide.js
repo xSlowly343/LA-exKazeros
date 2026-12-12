@@ -287,3 +287,130 @@ document.querySelectorAll('[data-nav-type]').forEach((link) => {
 });
 window.addEventListener('hashchange', updatePhaseLinks);
 updatePhaseLinks();
+setUpRewardShowcase();
+
+function setUpRewardShowcase() {
+  const showcase = document.getElementById('reward-showcase');
+  if (!showcase) return;
+
+  const slides = [...showcase.querySelectorAll('[data-reward-slide]')];
+  const jumpButtons = [...document.querySelectorAll('[data-reward-jump]')];
+  const prevBtn = showcase.querySelector('.reward-prev');
+  const nextBtn = showcase.querySelector('.reward-next');
+  const countEl = showcase.querySelector('.reward-count');
+  const labelEl = showcase.querySelector('.reward-slide-label');
+
+  const rModal = document.getElementById('reward-modal');
+  const rModalImg = rModal?.querySelector('.reward-modal-img');
+  const rModalTitle = rModal?.querySelector('.clip-modal-title');
+  const rModalCount = rModal?.querySelector('.reward-modal-count');
+  const rModalPrev = rModal?.querySelector('.reward-modal-prev');
+  const rModalNext = rModal?.querySelector('.reward-modal-next');
+  const rModalClose = rModal?.querySelector('.reward-modal-close');
+
+  const animClasses = ['is-entering-next', 'is-entering-prev', 'is-leaving-next', 'is-leaving-prev'];
+  let activeIndex = 0;
+  let lastTrigger = null;
+
+  function clearAnim(el) {
+    el.classList.remove(...animClasses);
+  }
+
+  function syncModal() {
+    if (!rModal?.open || !rModalImg) return;
+    const current = slides[activeIndex];
+    const img = current.querySelector('img');
+    rModalImg.src = img.getAttribute('src');
+    rModalImg.alt = img.getAttribute('alt') || '';
+    if (rModalTitle) rModalTitle.textContent = current.dataset.title || '';
+    if (rModalCount) rModalCount.textContent = `Слайд ${activeIndex + 1} из ${slides.length}`;
+  }
+
+  function goTo(nextIndex, direction) {
+    const target = ((nextIndex % slides.length) + slides.length) % slides.length;
+    if (target === activeIndex) return;
+
+    const prevSlide = slides[activeIndex];
+    const nextSlide = slides[target];
+    const dir = direction || (target > activeIndex ? 'next' : 'prev');
+
+    activeIndex = target;
+
+    for (const s of slides) {
+      if (s !== prevSlide && s !== nextSlide) {
+        clearAnim(s);
+        s.classList.remove('is-active');
+        s.tabIndex = -1;
+        s.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    clearAnim(prevSlide);
+    clearAnim(nextSlide);
+
+    if (reducedMotion.matches) {
+      prevSlide.classList.remove('is-active');
+      prevSlide.tabIndex = -1;
+      prevSlide.setAttribute('aria-hidden', 'true');
+      nextSlide.classList.add('is-active');
+      nextSlide.tabIndex = 0;
+      nextSlide.removeAttribute('aria-hidden');
+    } else {
+      prevSlide.classList.remove('is-active');
+      prevSlide.tabIndex = -1;
+      prevSlide.setAttribute('aria-hidden', 'true');
+      prevSlide.classList.add(dir === 'next' ? 'is-leaving-next' : 'is-leaving-prev');
+      prevSlide.addEventListener('animationend', () => clearAnim(prevSlide), { once: true });
+
+      nextSlide.classList.add('is-active', dir === 'next' ? 'is-entering-next' : 'is-entering-prev');
+      nextSlide.tabIndex = 0;
+      nextSlide.removeAttribute('aria-hidden');
+      nextSlide.addEventListener('animationend', () => clearAnim(nextSlide), { once: true });
+    }
+
+    for (const jb of jumpButtons) {
+      jb.setAttribute('aria-pressed', String(Number(jb.dataset.rewardJump) === activeIndex));
+    }
+    if (countEl) countEl.textContent = `${activeIndex + 1} / ${slides.length}`;
+    if (labelEl) labelEl.textContent = slides[activeIndex].dataset.title || '';
+    syncModal();
+  }
+
+  for (const jb of jumpButtons) {
+    jb.addEventListener('click', () => goTo(Number(jb.dataset.rewardJump)));
+  }
+  prevBtn?.addEventListener('click', () => goTo(activeIndex - 1, 'prev'));
+  nextBtn?.addEventListener('click', () => goTo(activeIndex + 1, 'next'));
+
+  for (const slide of slides) {
+    slide.addEventListener('click', () => {
+      if (!rModal || !slide.classList.contains('is-active')) return;
+      lastTrigger = slide;
+      rModal.showModal();
+      syncModal();
+      rModalClose?.focus({ preventScroll: true });
+    });
+  }
+
+  if (rModal) {
+    rModalPrev?.addEventListener('click', () => goTo(activeIndex - 1, 'prev'));
+    rModalNext?.addEventListener('click', () => goTo(activeIndex + 1, 'next'));
+    rModalClose?.addEventListener('click', () => rModal.close());
+    rModal.addEventListener('click', (event) => {
+      if (event.target === rModal) rModal.close();
+    });
+    rModal.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goTo(activeIndex - 1, 'prev');
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(activeIndex + 1, 'next');
+      }
+    });
+    rModal.addEventListener('close', () => {
+      lastTrigger?.focus({ preventScroll: true });
+      lastTrigger = null;
+    });
+  }
+}
